@@ -1,0 +1,14 @@
+# Data (not committed; get Preprocessed_Datasets.zip from the team)
+data/
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
