@@ -1,4 +1,4 @@
-# Prediction summary: 3-year overall survival
+# Prediction Summary: 3-year overall survival
  
 ## Task
  
@@ -62,9 +62,3 @@ Accuracy, precision, recall and F1 are on GSE17536 at the cutoff chosen on GSE39
 - **Only three clinical variables are shared** by both cohorts. Grade (GSE17536 only), MSI status and adjuvant chemotherapy (GSE39582 only) could not be used.
 - **Lasso gene selection is unstable** with correlated genes. The 30 selected genes are illustrative, not a validated signature.
 - **Precision, recall and F1 depend on the cutoff** and on the death rate, which differs between cohorts (24% vs. 33%). AUC is the primary metric.
- 
-## Open questions for the team
- 
-1. **Which model goes in the final report as "the" prediction model?** Random forest (clinical) is best by CV AUC; logistic regression (clinical) is essentially tied and easier to explain.
-2. **Should cluster membership be tried as a feature?** Given finding 4, it is unlikely to help, but it would link the clustering and prediction parts of the project.
- 
