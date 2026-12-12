@@ -34,10 +34,12 @@ Scoring discovery samples with a model fit on them makes them look artificially 
 
 ## Technical or biological?
 
-**Not technical, as far as we can tell:**
+**No failed arrays:**
 - **0 of the 8** samples flagged in preprocessing for a shifted median expression are outliers.
 - Outlier rate does not depend on RNA extraction method (χ² p = 0.97).
-- Outliers have more extreme genes than other tumors (median 43 vs. 16 genes with robust |z| > 4), but these are concentrated in coordinated blocks: several probes rising together, and the same genes recurring across outliers. Failed arrays would instead show noise spread across all genes.
+- Outliers have more extreme genes than other tumors (median 43 vs. 16 genes with robust |z| > 4), but these are concentrated in coordinated blocks: several probes of the same gene rising together, and the same genes recurring across outliers. Failed arrays would instead show noise spread across all genes.
+
+**But sample composition may explain two of them** (see "Genes"): the strongest outlier, GSM972311, carries a liver signature, and GSM972357 a normal-mucosa signature. The other outliers show tumor programs.
 
 **Clinical differences (discovery, outliers vs. other tumors):**
 
@@ -53,9 +55,31 @@ Scoring discovery samples with a model fit on them makes them look artificially 
 
 ## Genes
 
-- **Recurrent:** some probes are extreme in 6–7 of the 12 outliers. 213953_at, 205043_at and 206312_at are strongly down; 212094_at and 237974_at are strongly up.
-- **Shared spikes:** GSM972361, GSM972314 and GSM972294 all have 205625_s_at and 205626_s_at at robust z 17–29. GSM972361 and GSM972251 share 214612_x_at, 209942_x_at and 214603_at at z 15–25.
-- **Gene names:** the notebook maps probe IDs to gene symbols with `mygene` (as notebook 02 does) when it can reach the service. The committed run could not, so probe IDs are shown. Re-run it with internet access to get symbols.
+Probe IDs were mapped to gene symbols with `mygene`. Robust z is measured against the discovery median and MAD. Counts below are out of all 13 consensus outliers (12 discovery + 1 validation).
+
+**Shared theme: loss of intestinal identity.** The genes most often extreme across outliers are differentiation markers of normal colon epithelium, and they are *down*:
+
+| Gene | Outliers with z < −4 |
+|---|---:|
+| KRT20, GUCY2C, CFTR | 7 of 13 each |
+| CEACAM6 (both probes), AOC1, NR1I2 | 6 of 13 each |
+| PIGR | 5 of 13 |
+
+These are 8 probes for 7 genes. 7 of the 13 outliers have at least 4 of the 8 below z = −4. Among non-outlier discovery tumors, only 6% have even an average z below −2. These tumors have largely lost the colon-cell program. The most often *up* genes are PEG10 (an imprinted growth gene, 7 of 13), DKK1 (a Wnt pathway regulator, 5 of 13) and BCHE (5 of 13).
+
+**Individual programs:**
+
+| Outlier | Strongest genes | Reading |
+|---|---|---|
+| GSM972311 (C5, stage II) | APOA2, ORM1, BCHE, MTTP, CPS1 (z 19–24) | **Liver genes.** The patient has no distant metastasis, so either the sample includes liver tissue or the tumor has rare hepatoid features. Check before using this sample. |
+| GSM972361 (C4), GSM972251 (C5) | MAGEA2, MAGEA3, MAGEA6, MAGEA12 (z 15–26) | **Cancer-testis antigens.** Normally active only in testis; reactivated in some tumors, and studied as immunotherapy targets. |
+| GSM972361, GSM972314, GSM972294, GSM972039 | CALB1, both probes (z 11–29) | Calbindin, a calcium-binding protein found mostly in neurons and kidney. Two probes agreeing makes an artifact unlikely. |
+| GSM972479 (validation, C4) | CLDN18, SPRR1A/B, SERPINB2 | **Stomach- and squamous-type genes.** Points to unusual, non-intestinal differentiation. |
+| GSM972294, GSM972359 | SOX2 | A stem-cell and foregut transcription factor not usually active in colon tumors. |
+| GSM972213, GSM972359 | DKK4, TNFRSF19 | Wnt-pathway target genes. |
+| GSM972357 (C6) | CLDN8, CA1, AQP8 (z 8–13) | **Normal colon mucosa genes**, usually lost in tumors. The sample likely contains a lot of normal tissue (low tumor purity). |
+
+These readings come from what each gene is known for. They are hypotheses to check, not conclusions.
 
 ## Effect on clustering
 
@@ -71,11 +95,14 @@ Notebook 01's pipeline (PCA to 80% variance → k-means, k = 6) was refit withou
 
 ## Recommendation
 
-**Keep the outliers** in the clustering and prediction analyses. They are not failed samples and they do not distort the clusters. Report them as a small group of atypical, higher-risk tumors. The strongest cases are GSM972311, GSM972361 and GSM972479.
+**Keep the outliers** in the clustering and prediction analyses: none is a failed array, and together they do not distort the clusters. Report them as a small group of atypical, higher-risk tumors, most of which have lost the normal colon-cell program.
+
+**Flag two samples** in the report: GSM972311 (liver signature) and GSM972357 (normal-mucosa signature) may reflect what tissue was sampled rather than tumor biology. Removing just these two is a reasonable sensitivity check.
 
 ## Limitations
 
 - **The outlier set is small** (12), so clinical comparisons have low power, and the stage IV result does not survive correction for the 5 tests run.
 - **The definition depends on choices:** 1,500 probes preselected by variance, a 95% threshold, 3 of 4 votes. Borderline outliers change with these choices; the strongest cases do not.
 - **GSE17536 was not analyzed**, because it is on a different scale (see the prediction summary). Within-cohort outlier detection there is a possible next step.
-- **No gene symbols** in the committed outputs; see "Genes".
+- **Gene interpretations rely on known gene functions**, not on a formal pathway enrichment test, and are hypotheses.
+- **Tumor purity is not measured** in this dataset, so the normal-mucosa and liver readings cannot be confirmed from the data we have.
