@@ -52,6 +52,7 @@ Scoring discovery samples with a model fit on them makes them look artificially 
 | 3-year overall survival | 57% | 79% | log-rank 0.014 |
 
 - **Survival after adjustment:** Cox model OS ~ outlier + stage + age gives HR 1.7 (95% CI 0.8–3.7, p = 0.18). Much of the survival gap is explained by the extra stage IV patients, and with 12 outliers the test has little power.
+- **Without the two possible sample-composition cases** (GSM972311, GSM972357), the remaining 10 outliers differ more, not less: stage IV 40% vs. 12%, 3-year OS 48% vs. 79%, log-rank p = 0.004. The adjusted Cox HR is 1.8 (95% CI 0.8–4.1, p = 0.18). Removing the two from the clustering barely changes agreement with the CIT subtypes (discovery ARI 0.444 → 0.438, validation 0.370 → 0.391).
 
 ## Genes
 
@@ -97,7 +98,7 @@ Notebook 01's pipeline (PCA to 80% variance → k-means, k = 6) was refit withou
 
 **Keep the outliers** in the clustering and prediction analyses: none is a failed array, and together they do not distort the clusters. Report them as a small group of atypical, higher-risk tumors, most of which have lost the normal colon-cell program.
 
-**Flag two samples** in the report: GSM972311 (liver signature) and GSM972357 (normal-mucosa signature) may reflect what tissue was sampled rather than tumor biology. Removing just these two is a reasonable sensitivity check.
+**Flag two samples** in the report: GSM972311 (liver signature) and GSM972357 (normal-mucosa signature) may reflect what tissue was sampled rather than tumor biology. Excluding them changes none of the conclusions (see "Technical or biological?").
 
 ## Limitations
 
