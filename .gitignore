@@ -1,4 +1,4 @@
-# Data (not committed; get Preprocessed_Datasets.zip from the team)
+# Data (not committed; notebooks/00_preprocessing.ipynb downloads it from GEO)
 data/
 
 # Python environments
