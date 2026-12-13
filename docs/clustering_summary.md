@@ -57,6 +57,17 @@ Each cluster is labeled by its dominant subtype.
   - The proportional-hazards assumption fails for some cluster terms.
 - **RFS caveat:** 25 stage IV patients have RFS time 0, because they were metastatic at diagnosis. That is why stages 0–III are reported separately.
 
+## External validation on GSE17536
+
+Full analysis: [`notebooks/04_external_validation.ipynb`](../notebooks/04_external_validation.ipynb). The 177 GSE17536 patients are assigned to the discovery clusters without refitting; each cohort is z-scored separately because of the batch effect.
+
+- **Assignment:** GSE17536 splits into the six clusters in proportions close to discovery (p = 0.78). Two assignment methods agree for only 80% of patients.
+- **C4 cluster (pre-specified test), not replicated:**
+  - **OS:** no unadjusted difference. Adjusted HR 1.50 (95% CI 0.73–3.09), vs. 1.62 in discovery.
+  - **Recurrence (stages I–III):** adjusted HR 1.11 (0.46–2.67).
+- **Inconclusive, not negative:** GSE17536 had only 29% power for OS (18% for recurrence) to detect the discovery effect.
+- **Exploratory:** clusters as a whole add to stage and age for OS (p = 0.0008), but through different clusters: the C2 cluster does worst (HR 3.0) and the C3 cluster best (HR 0.31).
+
 ## Open questions for the team
 
 1. **k = 6 or Ward k = 7?** k = 6 matches the published subtypes, but Ward k = 7 agrees better on both cohorts. Should we report both?
